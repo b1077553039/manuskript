@@ -1650,20 +1650,17 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.lstTabs.setIconSize(QSize(48, 48))
         for i in range(self.tabMain.count()):
 
-            icons = [QIcon.fromTheme("stock_view-details"), #info
-                     QIcon.fromTheme("application-text-template"), #applications-publishing
-                     F.themeIcon("characters"),
-                     F.themeIcon("plots"),
-                     F.themeIcon("world"),
-                     F.themeIcon("outline"),
-                     QIcon.fromTheme("gtk-edit"),
-                     QIcon.fromTheme("applications-debugging")
-            ]
-            self.tabMain.setTabIcon(i, icons[i])
+            # 删除了原本这里定义 icons 列表的代码 (共9行)
+            
+            # 注释掉或删除下面这行设置图标的代码
+            # self.tabMain.setTabIcon(i, icons[i])
 
-            item = QListWidgetItem(self.tabMain.tabIcon(i),
-                                   self.tabMain.tabText(i))
-            item.setSizeHint(QSize(item.sizeHint().width(), 64))
+            # 修改 QListWidgetItem，只传入文字，不传入图标
+            item = QListWidgetItem(self.tabMain.tabText(i))
+            
+            # 把高度从 64 改小一点（比如改成 30），不然去掉图标后会留下很大的空白
+            item.setSizeHint(QSize(item.sizeHint().width(), 30)) 
+            
             item.setToolTip(self.tabMain.tabText(i))
             item.setTextAlignment(Qt.AlignCenter)
             self.lstTabs.addItem(item)
